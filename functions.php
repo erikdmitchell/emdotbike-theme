@@ -24,10 +24,25 @@ if ( file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
         __FILE__,
         'emdotbike'
     );
-    // Install the emdotbike.zip attached to each release, not GitHub's source zipball.
+
+    /*
+     * Install only the emdotbike.zip attached to each release (it includes vendor/),
+     * never GitHub's source zipball. The release is created a minute or so before the
+     * workflow uploads the zip; until then, offer no update rather than the zipball.
+     */
+    $emdotbike_vcs_api = $emdotbike_update_checker->getVcsApi();
     // getVcsApi() is typed as the base Api, but for a GitHub repo it's the GitHubApi.
     /* @phpstan-ignore method.notFound */
-    $emdotbike_update_checker->getVcsApi()->enableReleaseAssets();
+    $emdotbike_vcs_api->enableReleaseAssets( '/\Aemdotbike\.zip\z/', $emdotbike_vcs_api::REQUIRE_RELEASE_ASSETS );
+
+    // Without a matching asset PUC falls back to the latest tag, then the branch, which
+    // are source zipballs too. Use the latest release only.
+    $emdotbike_update_checker->addFilter(
+        'vcs_update_detection_strategies',
+        function ( $strategies ) use ( $emdotbike_vcs_api ) {
+            return array_intersect_key( $strategies, array( $emdotbike_vcs_api::STRATEGY_LATEST_RELEASE => true ) );
+        }
+    );
 }
 
 /**

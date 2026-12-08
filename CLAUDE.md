@@ -20,7 +20,7 @@ composer phpstan       # phpstan 2, level 6; runs clean
 npm run sass:graph     # print each src/sass partial's @use/@import graph (scripts/sass-usage.js)
 ```
 
-There are no tests. All four linters (phpcs, phpstan, ESLint, stylelint) run clean; keep them that way. `.stylelintrc.json` deliberately allows `/* */` comments (`npm run fix:scss-comments` converts `//` to them), `@use … as *`, `$color__…` variable names and WordPress's own BEM classes and `--wp--preset--…` properties.
+Node 22.22+ is required (`@wordpress/scripts` 37). There are no tests. All four linters (phpcs, phpstan, ESLint, stylelint) run clean; keep them that way. ESLint uses the flat config in `eslint.config.js` (the wp-scripts default plus `camelcase: off`), which includes WordPress Prettier formatting (`npm run lint:js -- --fix`). `.stylelintrc.json` deliberately allows `/* */` comments (`npm run fix:scss-comments` converts `//` to them), `@use … as *`, `$color__…` variable names and WordPress's own BEM classes and `--wp--preset--…` properties.
 
 ## Build layout
 

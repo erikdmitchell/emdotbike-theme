@@ -3,3 +3,4 @@
 /.webpack_cache
 /emdotbike.zip
 /.claude
+/build/*-rtl.css

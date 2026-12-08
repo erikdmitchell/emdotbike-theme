@@ -1,5 +1,12 @@
 # EMdotBike Theme Changelog
 
+## [0.6.3](https://github.com/erikdmitchell/emdotbike-theme/compare/0.6.2...0.6.3) (2026-12-08)
+
+
+### Bug Fixes
+
+* install updates only from the release's emdotbike.zip ([#98](https://github.com/erikdmitchell/emdotbike-theme/issues/98)) ([93b8ed6](https://github.com/erikdmitchell/emdotbike-theme/commit/93b8ed6c8751717b41874d67ff1862abb148cdd7))
+
 ## [0.6.2](https://github.com/erikdmitchell/emdotbike-theme/compare/0.6.1...0.6.2) (2026-12-08)
 
 

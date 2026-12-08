@@ -33,7 +33,7 @@ Node 22.22+ is required (`@wordpress/scripts` 37). There are no tests. All four 
 - Anything tracked in git ships in the release zip unless it's marked `export-ignore` in `.gitattributes`. Add dev-only top-level files there.
 - SCSS uses `@use` (not `@import`). Shared partials go through `src/sass/global.scss`. Colors, fonts, sizes and most block styles live in `theme.json`; SCSS covers only what theme.json can't express, and uses the `--wp--preset--…` variables rather than hard-coded colors (so dark mode works).
 - Fonts are self-hosted variable woff2 files in `assets/fonts/` (Fraunces for headings, Inter for body), declared with `fontFace` in theme.json, with their OFL licenses. They came from the `@fontsource-variable/*` npm packages (latin subset); they are not npm dependencies.
-- PHP style: 4-space indentation, no tabs (this overrides the WPCS default), PHP 7.4+ compatibility (`Requires PHP` in `style.css`, phpcs `testVersion`; plugin-update-checker 6 needs 7.4).
+- PHP style: 4-space indentation, no tabs (this overrides the WPCS default), PHP 7.4+ compatibility (`Requires PHP` in `style.css`, phpcs `testVersion`, and Composer's `config.platform.php`, which stops dependencies that need newer PHP from being locked; plugin-update-checker 6 needs 7.4). Change all three together.
 
 ## Releases
 

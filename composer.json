@@ -27,14 +27,18 @@
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true,
             "phpstan/extension-installer": true
+        },
+        "platform": {
+            "php": "7.4"
         }
-    },    
+    },
     "scripts": {
         "phpcs": "phpcs -s -p --standard=./phpcs.ruleset.xml",
         "phpcbf": "phpcbf -p --standard=./phpcs.ruleset.xml",
         "phpstan": "vendor/bin/phpstan analyse --memory-limit 1G"
     },
     "require": {
+        "php": ">=7.4",
         "yahnis-elsts/plugin-update-checker": "^6.0"
     }
 }

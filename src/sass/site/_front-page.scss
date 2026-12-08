@@ -35,6 +35,24 @@
 }
 
 /* The Home page's own content (the about block), on a full-width band. */
-.emdb-about-band:has(.wp-block-post-content:empty) {
+
+/* core/post-content prints nothing when the page has no content. */
+.emdb-about-band:not(:has(.wp-block-post-content)) {
+	display: none;
+}
+
+/* A feature post without a featured image: drop the empty image column. */
+.emdb-feature .wp-block-columns:not(:has(.wp-block-post-featured-image)) {
+	> .wp-block-column:first-child {
+		display: none;
+	}
+
+	> .wp-block-column {
+		flex-basis: 100% !important; /* Overrides the column's inline width. */
+	}
+}
+
+/* Hide "Latest articles" when there are no posts after the feature. */
+.emdb-latest:not(:has(.wp-block-post)) {
 	display: none;
 }

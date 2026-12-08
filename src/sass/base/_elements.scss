@@ -23,7 +23,7 @@ a {
 
 ::selection {
 	background: var(--wp--preset--color--highlight);
-	color: #16181d;
+	color: var(--emdb--on-highlight);
 }
 
 hr,

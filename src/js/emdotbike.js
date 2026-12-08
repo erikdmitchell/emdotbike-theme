@@ -36,5 +36,16 @@ document.addEventListener('DOMContentLoaded', function () {
 	backToTop.addEventListener('click', function (event) {
 		event.preventDefault();
 		window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+
+		// The button hides at the top, so move keyboard focus to the content.
+		const main = document.getElementById('main');
+
+		if (main) {
+			if (!main.hasAttribute('tabindex')) {
+				main.setAttribute('tabindex', '-1');
+			}
+
+			main.focus({ preventScroll: true });
+		}
 	});
 });

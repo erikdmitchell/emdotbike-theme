@@ -9,11 +9,6 @@
 	img {
 		transition: transform 0.4s ease;
 	}
-
-	/* The figure clips overflow, so draw the focus ring inside the link. */
-	a:focus-visible {
-		outline-offset: -3px;
-	}
 }
 
 :is(.emdb-card, .emdb-feature):hover .emdb-card-image img {
@@ -40,8 +35,41 @@
 	}
 }
 
+/*
+ * One link per card: the title link stretches over the whole card (the
+ * image isn't a link), so screen readers hear each title once and keyboard
+ * users get one tab stop. Category links sit above it.
+ */
+:is(.emdb-card, .emdb-feature .wp-block-post) {
+	position: relative;
+}
+
+:is(.emdb-card, .emdb-feature) .wp-block-post-title a {
+	&:after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: var(--wp--custom--radius--medium);
+	}
+
+	/* Draw the focus ring around the whole card. */
+	&:focus-visible {
+		outline: none;
+	}
+
+	&:focus-visible:after {
+		outline: 2px solid var(--wp--preset--color--accent);
+		outline-offset: 4px;
+	}
+}
+
+:is(.emdb-card, .emdb-feature) .emdb-eyebrow a {
+	position: relative;
+	z-index: 1;
+}
+
 /* Titles in cards and the feature: underline in the highlight color on hover. */
-:is(.emdb-card, .emdb-feature) .wp-block-post-title a:hover {
+:is(.emdb-card, .emdb-feature .wp-block-post):hover .wp-block-post-title a {
 	text-decoration: underline;
 	text-decoration-color: var(--wp--preset--color--highlight);
 	text-decoration-thickness: 3px;

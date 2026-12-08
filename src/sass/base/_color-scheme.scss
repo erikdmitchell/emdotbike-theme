@@ -8,6 +8,9 @@
  */
 :root {
 	color-scheme: light dark;
+
+	/* Text on a highlight background (::selection). */
+	--emdb--on-highlight: var(--wp--preset--color--contrast);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,6 +25,12 @@
 
 		/* A lighter highlight mark keeps light text on it readable (about 5.6:1). */
 		--emdb--highlight-mix: 40%;
+
+		/*
+		 * Dark text on highlight: the dark contrast color on it is only
+		 * 1.36:1. This is the light palette's contrast.
+		 */
+		--emdb--on-highlight: #16181d;
 	}
 
 	/* Photos are a touch bright on a dark page. */

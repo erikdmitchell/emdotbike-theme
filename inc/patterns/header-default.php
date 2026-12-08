@@ -29,11 +29,32 @@ return array(
 
         <!-- wp:group {"className":"site-actions","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
         <div class="wp-block-group site-actions">
-            <!-- wp:navigation {"overlayMenu":"mobile","ariaLabel":"' . esc_attr__( 'Main', 'emdotbike' ) . '","layout":{"type":"flex","justifyContent":"right"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}}} -->
+            <!-- wp:navigation ' . serialize_block_attributes(
+                array(
+                    'overlayMenu' => 'mobile',
+                    'ariaLabel'   => __( 'Main', 'emdotbike' ),
+                    'layout'      => array(
+                        'type'           => 'flex',
+                        'justifyContent' => 'right',
+                    ),
+                    'style'       => array( 'spacing' => array( 'blockGap' => 'var:preset|spacing|40' ) ),
+                )
+            ) . ' -->
                 ' . emdb_nav_links_markup() . '
             <!-- /wp:navigation -->
 
-            <!-- wp:search {"label":"' . esc_attr__( 'Search', 'emdotbike' ) . '","showLabel":false,"placeholder":"' . esc_attr__( 'Search articles…', 'emdotbike' ) . '","buttonText":"' . esc_attr__( 'Search', 'emdotbike' ) . '","buttonPosition":"button-only","buttonUseIcon":true,"isSearchFieldHidden":true,"className":"site-search"} /-->
+            <!-- wp:search ' . serialize_block_attributes(
+                    array(
+                        'label'               => __( 'Search', 'emdotbike' ),
+                        'showLabel'           => false,
+                        'placeholder'         => __( 'Search articles…', 'emdotbike' ),
+                        'buttonText'          => __( 'Search', 'emdotbike' ),
+                        'buttonPosition'      => 'button-only',
+                        'buttonUseIcon'       => true,
+                        'isSearchFieldHidden' => true,
+                        'className'           => 'site-search',
+                    )
+                ) . ' /-->
         </div>
         <!-- /wp:group -->
     </div>

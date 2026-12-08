@@ -77,6 +77,49 @@ function emdotbike_theme_scripts() {
 add_action( 'wp_enqueue_scripts', 'emdotbike_theme_scripts' );
 
 /**
+ * Preload the two fonts every page uses (Inter for body, Fraunces for
+ * headings), so text doesn't wait for the stylesheet to be parsed. The URLs
+ * must match the theme.json fontFace src exactly. Inter italic loads on
+ * demand.
+ *
+ * @return void
+ */
+function emdb_preload_fonts() {
+    $fonts = array(
+        'assets/fonts/inter/inter-latin-wght-normal.woff2',
+        'assets/fonts/fraunces/fraunces-latin-opsz-normal.woff2',
+    );
+
+    foreach ( $fonts as $font ) {
+        printf(
+            '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+            esc_url( get_theme_file_uri( $font ) )
+        );
+    }
+}
+add_action( 'wp_head', 'emdb_preload_fonts', 1 );
+
+/**
+ * Skip the found-rows count for the front page and 404 Query Loops, which
+ * never paginate (queryId 1 and 2 in emdb/front-page-posts, 3 in
+ * emdb/latest-posts).
+ *
+ * @param array<string, mixed> $query Query vars built from the block.
+ * @param WP_Block             $block The post template block.
+ * @return array<string, mixed>
+ */
+function emdb_unpaginated_query_vars( $query, $block ) {
+    $query_id = isset( $block->context['queryId'] ) ? (int) $block->context['queryId'] : 0;
+
+    if ( in_array( $query_id, array( 1, 2, 3 ), true ) ) {
+        $query['no_found_rows'] = true;
+    }
+
+    return $query;
+}
+add_filter( 'query_loop_block_query_vars', 'emdb_unpaginated_query_vars', 10, 2 );
+
+/**
  * Back to top function.
  *
  * @access public
@@ -232,7 +275,8 @@ function emdb_reading_minutes( $post_id ) {
 function emdb_reading_time_binding( $source_args, $block_instance ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundBeforeLastUsed -- get_value_callback signature.
     $post_id = isset( $block_instance->context['postId'] ) ? (int) $block_instance->context['postId'] : (int) get_the_ID();
 
-    if ( ! $post_id ) {
+    // A protected post's length isn't shown until the password is entered.
+    if ( ! $post_id || post_password_required( $post_id ) ) {
         return '';
     }
 

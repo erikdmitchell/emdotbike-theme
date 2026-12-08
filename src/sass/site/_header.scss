@@ -5,8 +5,21 @@
 	top: var(--wp-admin--admin-bar--height, 0);
 	z-index: 50;
 	border-bottom: 1px solid var(--wp--preset--color--border);
-	background: color-mix(in srgb, var(--wp--preset--color--base) 88%, transparent);
-	backdrop-filter: saturate(1.6) blur(12px);
+
+	/*
+	 * The frosted background lives on a pseudo-element: backdrop-filter on
+	 * the header itself would make it the containing block for
+	 * position: fixed descendants, trapping the navigation block's
+	 * full-screen mobile overlay inside the header.
+	 */
+	&:before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: color-mix(in srgb, var(--wp--preset--color--base) 88%, transparent);
+		backdrop-filter: saturate(1.6) blur(12px);
+	}
 }
 
 /* Below 600px the admin bar scrolls away with the page. */
@@ -55,24 +68,33 @@
 	}
 }
 
-/* Mobile overlay menu. */
-.wp-block-navigation__responsive-container.is-menu-open {
+/*
+ * Mobile overlay menu. The selector has to outrank core's
+ * `.wp-block-navigation:not(.has-background) … .is-menu-open`, which forces
+ * a white background and black text (wrong in dark mode).
+ */
+.site-header .wp-block-navigation:not(.has-background) .wp-block-navigation__responsive-container.is-menu-open {
+	--navigation-layout-justification-setting: flex-start;
+	--navigation-layout-justify: flex-start;
+
 	padding: var(--wp--preset--spacing--40) clamp(1.25rem, 4vw, 2.5rem);
 	background-color: var(--wp--preset--color--base);
 	color: var(--wp--preset--color--contrast);
 
 	.wp-block-navigation__responsive-container-content {
+		align-items: flex-start;
 		padding-top: var(--wp--preset--spacing--60);
+	}
+
+	.wp-block-navigation__container {
+		align-items: flex-start;
+		gap: var(--wp--preset--spacing--30);
 	}
 
 	.wp-block-navigation-item {
 		font-family: var(--wp--preset--font-family--heading);
 		font-size: var(--wp--preset--font-size--x-large);
 		font-weight: 600;
-	}
-
-	.wp-block-navigation__container {
-		gap: var(--wp--preset--spacing--30);
 	}
 }
 
@@ -114,9 +136,9 @@
 	}
 }
 
-/* Menu open/close buttons: no browser-default button background. */
-.wp-block-navigation__responsive-container-open,
-.wp-block-navigation__responsive-container-close {
+/* Menu open/close buttons: no button background (beats core's own rule). */
+.wp-block-navigation .wp-block-navigation__responsive-container-open,
+.wp-block-navigation .wp-block-navigation__responsive-container-close {
 	padding: 0.25rem;
 	border: 0;
 	background: transparent;

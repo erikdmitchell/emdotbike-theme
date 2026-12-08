@@ -28,8 +28,8 @@
   },
   "homepage": "https://github.com/erikdmitchell/emdotbike-theme#readme",
   "devDependencies": {
-    "@wordpress/eslint-plugin": "^14.8.0",
-    "@wordpress/scripts": "^26.5.0",
+    "@wordpress/eslint-plugin": "^29.0.0",
+    "@wordpress/scripts": "^37.3.0",
     "css-loader": "^7.1.2",
     "eslint-plugin-jsdoc": "^39.9.1",
     "prettier": "^2.7.1",

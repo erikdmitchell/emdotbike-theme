@@ -19,7 +19,7 @@ define( 'EMDOTBIKE_VERSION', $theme->version );
 if ( file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
     require_once __DIR__ . '/vendor/autoload.php';
 
-    $emdotbike_update_checker = YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
+    $emdotbike_update_checker = YahnisElsts\PluginUpdateChecker\v6\PucFactory::buildUpdateChecker(
         'https://github.com/erikdmitchell/emdotbike-theme/',
         __FILE__,
         'emdotbike'

@@ -1,9 +1,13 @@
+/*
+ * Theme styles, loaded on the front end and in the editor
+ * (build/style-index.css). Colors, fonts, sizes and most block styles live
+ * in theme.json; this covers what theme.json can't express.
+ */
 @use "global";
-@use "mixins/mixins-master";
-@use "breakpoints";
-@use "elements/elements";
-@use "navigation/navigation";
+@use "base/color-scheme";
+@use "base/elements";
 @use "modules/accessibility";
 @use "modules/alignments";
 @use "site/site";
-@use "blocks/magazine-grid";
+@use "elements/back-to-top";
+@use "blocks/dwb";

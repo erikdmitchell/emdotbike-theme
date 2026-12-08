@@ -1,95 +1,48 @@
-@use '../colors/colors' as *;
-@use '../breakpoints' as *;
+/* Site footer. */
 
 .site-footer {
-    position: relative;
-    z-index: 1;
-    border-top: none;
-    background: #00487c;
-    color: #fff;
-    margin-top: 8rem;
-    
-    /* the below 3 styles create our diagonal top */
-    &:before,
-    &:after {
-        background: inherit;
-        content: '';
-        display: block;
-        height: 75%;
-        left: 0;
-        position: absolute;
-        right: 0;
-        z-index: -1;
-    }
-    
-    &:before {
-        top: 0;
-        transform: skewY(-4deg);
-        transform-origin: 0% 0;
-    }
-    
-    &:after {
-        bottom: 0;
-        transform: skewY(0deg);
-        transform-origin: 100%;
-    }    
+	font-size: var(--wp--preset--font-size--small);
 
-    /**
-     * Style our footer "wrapper"
-     */    
-    .emdb-footer-wrapper {
-        /* Keep the columns' default bottom margin; core's flow layout resets it. */
-        &.wp-block-group > .wp-block-columns {
-            margin-bottom: 1.75em;
-        }
+	.footer-about {
+		max-width: 26rem;
+	}
 
-        h3 {
-            font-size: 16px;
-            margin: 16px 0 10px;
-            padding: 10px 0;
-            color: $color__text-footer;
-            text-transform: uppercase;            
-        }
-        
-        ul {
-            list-style-type: none;
-            padding: 0;
-            margin: 0; 
-        }
-        
-        a,
-        a:visited {
-            color: $color__link-footer;
-            text-decoration: none;        
-        }
-        
-        a:focus,
-        a:hover {
-            color: $color__link-footer-hover;
-            text-decoration: none;                
-        }
-        
-        .connect-social {
-            text-align: right;
-            
-            @include bp(mobile) {
-                text-align: center;
-            }
-            
-            .wp-block-social-links {
-                justify-content: right;
-                
-                @include bp(mobile) {
-                    justify-content: center;
-                }
-            }
-        }        
-    }
-    
-    .copyright {
-        padding: 10px 0;
-        text-align: center;
-        margin: 20px 0 0;
-        color: $color__text-footer;
-    }   
+	.wp-block-site-tagline {
+		margin: 0;
+	}
+
+	h2.emdb-eyebrow {
+		color: var(--wp--preset--color--muted);
+	}
+
+	.wp-block-navigation-item__content {
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+
+	.wp-block-social-links.is-style-logos-only .wp-social-link {
+		color: var(--wp--preset--color--contrast);
+
+		&:hover {
+			color: var(--wp--preset--color--accent);
+			transform: none;
+		}
+
+		svg {
+			width: 1.35em;
+			height: 1.35em;
+		}
+	}
+
+	.footer-bottom {
+		padding-top: var(--wp--preset--spacing--40);
+		border-top: 1px solid var(--wp--preset--color--border);
+
+		p {
+			margin: 0;
+		}
+	}
 }

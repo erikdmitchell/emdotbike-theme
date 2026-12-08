@@ -1,9 +1,7 @@
 @use "layout";
 @use "header";
 @use "footer";
-
-/* front-page */
+@use "cards";
 @use "front-page";
-
-/* single posts */
 @use "single";
+@use "archive";

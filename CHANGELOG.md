@@ -1,5 +1,12 @@
 # EMdotBike Theme Changelog
 
+## [0.6.0](https://github.com/erikdmitchell/emdotbike-theme/compare/0.5.2...0.6.0) (2026-12-08)
+
+
+### Features
+
+* editorial redesign with dark mode ([#75](https://github.com/erikdmitchell/emdotbike-theme/issues/75)) ([adde5b4](https://github.com/erikdmitchell/emdotbike-theme/commit/adde5b4162cece7f2ffb0d2a12dd07017f5109f0))
+
 ## [0.5.2](https://github.com/erikdmitchell/emdotbike-theme/compare/0.5.1...0.5.2) (2026-10-12)
 
 

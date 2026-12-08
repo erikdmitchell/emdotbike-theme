@@ -12,7 +12,7 @@ Compile (production, minified) `npm run build`
 
 Entry points:
 
-* `src/index.js` imports `src/sass/style.scss` and the blocks in `src/blocks/`, and outputs `build/index.js` and `build/style-index.css`
+* `src/index.js` only imports `src/sass/style.scss`, and outputs `build/style-index.css` (plus a near-empty `build/index.js` that nothing enqueues)
 * `src/js/emdotbike.js` outputs `assets/js/emdotbike.js`
 
 ## Linting

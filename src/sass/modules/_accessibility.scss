@@ -29,3 +29,23 @@
 		z-index: 100000; /* Above WP toolbar. */
 	}
 }
+
+/*
+ * The editor loads this stylesheet too: show the front page's
+ * screen-reader-only site title there, dimmed, so it can be found and
+ * edited.
+ */
+.editor-styles-wrapper .wp-block-site-title.screen-reader-text {
+	position: static !important;
+	width: auto;
+	height: auto;
+	margin: 0;
+	overflow: visible;
+	clip-path: none;
+	opacity: 0.5;
+}
+
+/* Focus moved here by script (skip link, back to top) needs no ring. */
+main[tabindex="-1"]:focus {
+	outline: none;
+}

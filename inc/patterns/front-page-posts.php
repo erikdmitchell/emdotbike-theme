@@ -22,7 +22,7 @@ return array(
         <div class="wp-block-columns are-vertically-aligned-center">
             <!-- wp:column {"verticalAlignment":"center","width":"58%"} -->
             <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:58%">
-                <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/3","sizeSlug":"large","className":"emdb-card-image"} /-->
+                <!-- wp:post-featured-image {"isLink":false,"aspectRatio":"4/3","sizeSlug":"large","className":"emdb-card-image"} /-->
             </div>
             <!-- /wp:column -->
 

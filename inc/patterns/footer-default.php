@@ -40,7 +40,17 @@ return array(
                 <h2 class="wp-block-heading emdb-eyebrow">' . esc_html__( 'Read', 'emdotbike' ) . '</h2>
                 <!-- /wp:heading -->
 
-                <!-- wp:navigation {"overlayMenu":"never","ariaLabel":"' . esc_attr__( 'Footer', 'emdotbike' ) . '","layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"0.5rem"}}} -->
+                <!-- wp:navigation ' . serialize_block_attributes(
+                    array(
+                        'overlayMenu' => 'never',
+                        'ariaLabel'   => __( 'Footer', 'emdotbike' ),
+                        'layout'      => array(
+                            'type'        => 'flex',
+                            'orientation' => 'vertical',
+                        ),
+                        'style'       => array( 'spacing' => array( 'blockGap' => '0.5rem' ) ),
+                    )
+                ) . ' -->
                     ' . emdb_nav_links_markup() . '
                 <!-- /wp:navigation -->
             </div>

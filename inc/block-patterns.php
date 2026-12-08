@@ -47,6 +47,8 @@ function emdb_register_block_patterns() {
         'footer-default',
         'front-page-posts',
         'latest-posts',
+        'not-found',
+        'post-navigation',
         'posts-grid',
         'posts-grid-search',
     );
@@ -79,6 +81,13 @@ add_action( 'init', 'emdb_register_block_patterns', 9 );
  * @return string
  */
 function emdb_nav_links_markup() {
+    static $markup = null;
+
+    // The header and footer patterns both call this on init; build it once.
+    if ( null !== $markup ) {
+        return $markup;
+    }
+
     $posts_page_id = (int) get_option( 'page_for_posts' );
 
     /*
@@ -112,10 +121,29 @@ function emdb_nav_links_markup() {
      */
     $category_slugs = apply_filters( 'emdb_nav_categories', array( 'training', 'racing', 'analysis' ) );
 
-    foreach ( $category_slugs as $slug ) {
-        $term = get_category_by_slug( $slug );
+    // One query for all the categories, then keep the filter's order. An
+    // empty slug list would match every category, so skip the query.
+    $terms = empty( $category_slugs ) ? array() : get_terms(
+        array(
+            'taxonomy'   => 'category',
+            'slug'       => $category_slugs,
+            'hide_empty' => false,
+        )
+    );
 
-        if ( $term ) {
+    $terms_by_slug = array();
+
+    if ( is_array( $terms ) ) {
+        foreach ( $terms as $term ) {
+            if ( $term instanceof WP_Term ) {
+                $terms_by_slug[ $term->slug ] = $term;
+            }
+        }
+    }
+
+    foreach ( $category_slugs as $slug ) {
+        if ( isset( $terms_by_slug[ $slug ] ) ) {
+            $term    = $terms_by_slug[ $slug ];
             $links[] = array(
                 'label' => $term->name,
                 'kind'  => 'taxonomy',
@@ -129,7 +157,7 @@ function emdb_nav_links_markup() {
     $markup = '';
 
     foreach ( $links as $link ) {
-        $markup .= '<!-- wp:navigation-link ' . wp_json_encode( $link ) . ' /-->';
+        $markup .= '<!-- wp:navigation-link ' . serialize_block_attributes( $link ) . ' /-->';
     }
 
     return $markup;
@@ -169,7 +197,7 @@ function emdb_post_card_markup( $heading_level = 2, $show_excerpt = true ) {
 
     return '<!-- wp:group {"className":"emdb-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group emdb-card">
-    <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2","sizeSlug":"large","className":"emdb-card-image"} /-->
+    <!-- wp:post-featured-image {"isLink":false,"aspectRatio":"3/2","sizeSlug":"large","className":"emdb-card-image"} /-->
     <!-- wp:post-terms {"term":"category","separator":" · ","className":"emdb-eyebrow"} /-->
     <!-- wp:post-title {"level":' . (int) $heading_level . ',"isLink":true,"fontSize":"large"} /-->
     ' . $excerpt . '
@@ -201,9 +229,9 @@ function emdb_posts_grid_markup( $no_results ) {
     <!-- /wp:post-template -->
 
     <!-- wp:query-pagination {"paginationArrow":"arrow","layout":{"type":"flex","justifyContent":"space-between"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}}} -->
-        <!-- wp:query-pagination-previous {"label":"' . esc_attr__( 'Newer', 'emdotbike' ) . '"} /-->
+        <!-- wp:query-pagination-previous ' . serialize_block_attributes( array( 'label' => __( 'Newer', 'emdotbike' ) ) ) . ' /-->
         <!-- wp:query-pagination-numbers {"midSize":1} /-->
-        <!-- wp:query-pagination-next {"label":"' . esc_attr__( 'Older', 'emdotbike' ) . '"} /-->
+        <!-- wp:query-pagination-next ' . serialize_block_attributes( array( 'label' => __( 'Older', 'emdotbike' ) ) ) . ' /-->
     <!-- /wp:query-pagination -->
 
     <!-- wp:query-no-results -->

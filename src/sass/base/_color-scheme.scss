@@ -19,6 +19,9 @@
 		--wp--preset--color--border: #2c2f35;
 		--wp--preset--color--accent: #5cc4ff;
 		--wp--preset--color--highlight: #f5c518;
+
+		/* A lighter highlight mark keeps light text on it readable (about 5.6:1). */
+		--emdb--highlight-mix: 40%;
 	}
 
 	/* Photos are a touch bright on a dark page. */

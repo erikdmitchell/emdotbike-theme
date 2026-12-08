@@ -1,5 +1,10 @@
 /* Site header: sticky, translucent, with core navigation and search. */
 
+/* Keep focused elements and anchor targets clear of the sticky header. */
+html {
+	scroll-padding-top: calc(var(--wp-admin--admin-bar--height, 0px) + 5rem);
+}
+
 .site-header-wrap {
 	position: sticky;
 	top: var(--wp-admin--admin-bar--height, 0);
@@ -62,7 +67,7 @@
 	.wp-block-navigation-item__content:hover,
 	.current-menu-item > .wp-block-navigation-item__content {
 		text-decoration: underline;
-		text-decoration-color: var(--wp--preset--color--highlight);
+		text-decoration-color: var(--wp--preset--color--accent);
 		text-decoration-thickness: 2px;
 		text-underline-offset: 0.45em;
 	}
@@ -126,7 +131,7 @@
 
 	.wp-block-search__input {
 		padding: 0.45em 0.75em;
-		border: 1px solid var(--wp--preset--color--border);
+		border: 1px solid var(--wp--preset--color--muted);
 		border-radius: var(--wp--custom--radius--small);
 	}
 

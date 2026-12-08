@@ -46,6 +46,7 @@ function emdb_register_block_patterns() {
         'header-default',
         'footer-default',
         'front-page-posts',
+        'latest-posts',
         'posts-grid',
         'posts-grid-search',
     );
@@ -79,11 +80,27 @@ add_action( 'init', 'emdb_register_block_patterns', 9 );
  */
 function emdb_nav_links_markup() {
     $posts_page_id = (int) get_option( 'page_for_posts' );
-    $links         = array(
-        array(
-            'label' => __( 'Articles', 'emdotbike' ),
-            'url'   => $posts_page_id ? get_permalink( $posts_page_id ) : home_url( '/' ),
-        ),
+
+    /*
+     * Links carry the post or term ID (kind post-type / taxonomy) so core
+     * marks the current section with current-menu-item and aria-current.
+     */
+    if ( $posts_page_id ) {
+        $articles = array(
+            'kind' => 'post-type',
+            'type' => 'page',
+            'id'   => $posts_page_id,
+            'url'  => get_permalink( $posts_page_id ),
+        );
+    } else {
+        $articles = array(
+            'kind' => 'custom',
+            'url'  => home_url( '/' ),
+        );
+    }
+
+    $links = array(
+        array( 'label' => __( 'Articles', 'emdotbike' ) ) + $articles,
     );
 
     /**
@@ -101,6 +118,9 @@ function emdb_nav_links_markup() {
         if ( $term ) {
             $links[] = array(
                 'label' => $term->name,
+                'kind'  => 'taxonomy',
+                'type'  => 'category',
+                'id'    => $term->term_id,
                 'url'   => get_category_link( $term ),
             );
         }
@@ -109,13 +129,7 @@ function emdb_nav_links_markup() {
     $markup = '';
 
     foreach ( $links as $link ) {
-        $markup .= '<!-- wp:navigation-link ' . wp_json_encode(
-            array(
-                'label' => $link['label'],
-                'url'   => $link['url'],
-                'kind'  => 'custom',
-            )
-        ) . ' /-->';
+        $markup .= '<!-- wp:navigation-link ' . wp_json_encode( $link ) . ' /-->';
     }
 
     return $markup;

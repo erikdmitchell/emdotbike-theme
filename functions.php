@@ -248,6 +248,11 @@ function emdb_reading_time_binding( $source_args, $block_instance ) { // phpcs:i
  * @return void
  */
 function emdb_register_block_bindings() {
+    // Block bindings need WordPress 6.5 (style.css: Requires at least).
+    if ( ! function_exists( 'register_block_bindings_source' ) ) {
+        return;
+    }
+
     register_block_bindings_source(
         'emdotbike/reading-time',
         array(

@@ -15,14 +15,14 @@ return array(
     'title'      => __( 'Front page posts', 'emdotbike' ),
     'categories' => array( 'query' ),
     'inserter'   => false,
-    'content'    => '<!-- wp:query {"queryId":1,"query":{"perPage":1,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false},"align":"wide","className":"emdb-feature"} -->
+    'content'    => '<!-- wp:query {"queryId":1,"query":{"perPage":1,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false,"sticky":"ignore"},"align":"wide","className":"emdb-feature"} -->
 <div class="wp-block-query alignwide emdb-feature">
     <!-- wp:post-template {"layout":{"type":"default"}} -->
         <!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60"}}}} -->
         <div class="wp-block-columns are-vertically-aligned-center">
             <!-- wp:column {"verticalAlignment":"center","width":"58%"} -->
             <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:58%">
-                <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/3","sizeSlug":"full","className":"emdb-card-image"} /-->
+                <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/3","sizeSlug":"large","className":"emdb-card-image"} /-->
             </div>
             <!-- /wp:column -->
 
@@ -54,7 +54,7 @@ return array(
     </div>
     <!-- /wp:group -->
 
-    <!-- wp:query {"queryId":2,"query":{"perPage":6,"pages":0,"offset":1,"postType":"post","order":"desc","orderBy":"date","inherit":false}} -->
+    <!-- wp:query {"queryId":2,"query":{"perPage":6,"pages":0,"offset":1,"postType":"post","order":"desc","orderBy":"date","inherit":false,"sticky":"ignore"}} -->
     <div class="wp-block-query">
         <!-- wp:post-template {"style":{"spacing":{"blockGap":"var:preset|spacing|60"}},"layout":{"type":"grid","minimumColumnWidth":"18rem"}} -->
             ' . emdb_post_card_markup( 3, false ) . '

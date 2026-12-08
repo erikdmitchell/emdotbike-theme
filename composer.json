@@ -35,6 +35,6 @@
         "phpstan": "vendor/bin/phpstan analyse --memory-limit 1G"
     },
     "require": {
-        "yahnis-elsts/plugin-update-checker": "^5.6"
+        "yahnis-elsts/plugin-update-checker": "^6.0"
     }
 }

@@ -1,5 +1,13 @@
 # EMdotBike Theme Changelog
 
+## [0.6.1](https://github.com/erikdmitchell/emdotbike-theme/compare/0.6.0...0.6.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* address persona review findings on the redesign ([#77](https://github.com/erikdmitchell/emdotbike-theme/issues/77)) ([72114b9](https://github.com/erikdmitchell/emdotbike-theme/commit/72114b9590d5715f67d63b821cc6348fc7423b51))
+* persona review follow-ups (cards, a11y, performance, i18n) ([#78](https://github.com/erikdmitchell/emdotbike-theme/issues/78)) ([e7b9abf](https://github.com/erikdmitchell/emdotbike-theme/commit/e7b9abf139bf06c26ddca57cf662118c05a19678))
+
 ## [0.6.0](https://github.com/erikdmitchell/emdotbike-theme/compare/0.5.2...0.6.0) (2026-12-08)
 
 

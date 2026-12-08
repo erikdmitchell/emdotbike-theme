@@ -27,6 +27,8 @@ There are no tests. All four linters (phpcs, phpstan, ESLint, stylelint) run cle
 - `webpack.config.js` extends the wp-scripts config with two entry points:
   - `src/index.js` only imports `src/sass/style.scss`, and outputs `build/style-index.css` (plus a near-empty `build/index.js` that nothing enqueues; the theme has no editor JS).
   - `src/js/emdotbike.js` outputs `assets/js/emdotbike.js` through a filename override.
+  - It also drops wp-scripts' `RtlCssPlugin`, so no `style-index-rtl.css` is built (the theme isn't translated into RTL languages).
+- Tooling is `@wordpress/scripts` 37 (Node 22.22+), ESLint 10 with a flat config in `eslint.config.mjs` (`.eslintrc.*` is no longer read), and stylelint 17.
 - Compiled output in `build/` and `assets/js/` is committed. Rebuild after editing `src/`, and commit the output with the change.
 - The root `style.css` is only the theme header (Theme Name, Version, …); the actual front-end CSS is `build/style-index.css`. Don't bump the version by hand (see Releases). At runtime, `EMDOTBIKE_VERSION` is read from the theme header and used to cache-bust enqueued assets.
 - There is no separate editor stylesheet. `build/style-index.css` is enqueued on `enqueue_block_assets`, so it styles both the front end and the editor. `assets/css/login.css` is hand-written (no source in `src/`).

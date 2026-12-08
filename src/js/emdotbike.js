@@ -9,12 +9,12 @@
  * Back-to-top button: shown after scrolling down, scrolls (smoothly unless
  * the visitor prefers reduced motion) back to the top.
  */
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener( 'DOMContentLoaded', function () {
 	// Scroll distance (px) after which the button is shown.
 	const offset = 600;
-	const backToTop = document.querySelector('.emdotbike-back-to-top');
+	const backToTop = document.querySelector( '.emdotbike-back-to-top' );
 
-	if (!backToTop) {
+	if ( ! backToTop ) {
 		return;
 	}
 
@@ -33,19 +33,22 @@ document.addEventListener('DOMContentLoaded', function () {
 		{ passive: true }
 	);
 
-	backToTop.addEventListener('click', function (event) {
+	backToTop.addEventListener( 'click', function ( event ) {
 		event.preventDefault();
-		window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+		window.scrollTo( {
+			top: 0,
+			behavior: reduceMotion ? 'auto' : 'smooth',
+		} );
 
 		// The button hides at the top, so move keyboard focus to the content.
-		const main = document.getElementById('main');
+		const main = document.getElementById( 'main' );
 
-		if (main) {
-			if (!main.hasAttribute('tabindex')) {
-				main.setAttribute('tabindex', '-1');
+		if ( main ) {
+			if ( ! main.hasAttribute( 'tabindex' ) ) {
+				main.setAttribute( 'tabindex', '-1' );
 			}
 
-			main.focus({ preventScroll: true });
+			main.focus( { preventScroll: true } );
 		}
-	});
-});
+	} );
+} );

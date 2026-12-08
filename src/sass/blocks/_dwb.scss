@@ -10,3 +10,10 @@
 	margin-left: auto !important;
 }
 
+
+/* Stacked on phones: a landscape crop keeps the text near the photo. */
+@media (width < 782px) {
+	.emdb-about-band .wp-block-dwb-about-block .about-image img {
+		aspect-ratio: 3 / 2;
+	}
+}

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-The WordPress block theme for ErikMitchell.bike (text domain `emdotbike`, function prefixes `emdotbike_` and `emdb_`). It runs inside a Local by Flywheel site (`~/LocalSites/bike`), and this directory is the theme the local site loads. The templates use only core blocks and the theme's own blocks and patterns; no plugin is required. The `digiwatt-blocks` plugin in `../../plugins/` provides `dwb/*` blocks (such as `dwb/about-block`) that some post and page content uses, and has its own CLAUDE.md. Old posts may still contain `dwb/post-header`; the theme hides it on single posts because `single.html` renders the header.
+The WordPress block theme for ErikMitchell.bike (text domain `emdotbike`, function prefixes `emdotbike_` and `emdb_`). It runs inside a Local by Flywheel site (`~/LocalSites/bike`), and this directory is the theme the local site loads, at https://embike.local. The templates use only core blocks and the theme's own blocks and patterns; no plugin is required. The `digiwatt-blocks` plugin in `../../plugins/` provides `dwb/*` blocks (such as `dwb/about-block`) that some post and page content uses, and has its own CLAUDE.md. Old posts may still contain `dwb/post-header`; the theme hides it on single posts because `single.html` renders the header.
 
 ## Commands
 
@@ -16,6 +16,8 @@ npm run lint:scss      # stylelint src/sass (lint:scss:fix to auto-fix); runs cl
 
 composer phpcs         # WPCS 3 + PHPCompatibilityWP via phpcs.ruleset.xml (phpcbf to auto-fix); runs clean
 composer phpstan       # phpstan 2, level 6; runs clean
+
+npm run sass:graph     # print each src/sass partial's @use/@import graph (scripts/sass-usage.js)
 ```
 
 There are no tests. All four linters (phpcs, phpstan, ESLint, stylelint) run clean; keep them that way. `.stylelintrc.json` deliberately allows `/* */` comments (`npm run fix:scss-comments` converts `//` to them), `@use … as *`, `$color__…` variable names and WordPress's own BEM classes and `--wp--preset--…` properties.
@@ -48,7 +50,7 @@ The theme uses three kinds of blocks and patterns, each registered differently:
    - Editor code is in `src/blocks/magazine-grid/`, and metadata is in `blocks/magazine-grid/block.json`.
    - `emdb_register_blocks()` registers it from block.json, and block.json's `render.php` echoes the output of `class-renderer.php` (namespace `Emdotbike\Blocks\MagazineGrid`).
    - `build/style-index.css` loads on `enqueue_block_assets` (front end and editor). `build/index.js`, the editor bundle, loads only on `enqueue_block_editor_assets`. Don't move it back, because it pulls in React and the block-editor packages.
-2. **Core blocks in the templates.** Archive, author, home and search pages list posts with a Query Loop that inherits the page's query, from the `emdb/posts-grid` pattern (`emdb/posts-grid-search` on search, which only changes the no-results text). Both are built by `emdb_posts_grid_markup()` in `inc/block-patterns.php`. Related filters in `functions.php`: `emdb_archive_title_prefix()` ("Articles related to:" on category/tag titles) and `emdb_search_posts_only()` (search lists posts only, newest first).
+2. **Core blocks in the templates.** The front page (`front-page.html`) is the `emdb/front-page-tagline` pattern, then `emdotbike/magazine-grid`, then the page's own `post-content`. Archive, author, home and search pages list posts with a Query Loop that inherits the page's query, from the `emdb/posts-grid` pattern (`emdb/posts-grid-search` on search, which only changes the no-results text). Both are built by `emdb_posts_grid_markup()` in `inc/block-patterns.php`. Related filters in `functions.php`: `emdb_archive_title_prefix()` ("Articles related to:" on category/tag titles) and `emdb_search_posts_only()` (search lists posts only, newest first).
 3. **`emdb/*` block patterns**.
    - `inc/block-patterns.php` registers each pattern from `inc/patterns/<name>.php`, which returns a pattern array. Patterns are built once on `init`, so they can't depend on the request (`is_search()` etc.); make a variant instead. The list is filterable via `emdb_block_patterns` and `emdb_block_pattern_categories`.
    - `parts/header.html` and `parts/footer.html` are just the `emdb/header-default` and `emdb/footer-default` patterns (the footer pattern prints the current year). Template parts customized in the Site Editor are stored in the database and override these files; if a header/footer change doesn't show up, check for a customized `wp_template_part` and reset it.

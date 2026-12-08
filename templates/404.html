@@ -20,24 +20,7 @@
     </header>
     <!-- /wp:group -->
 
-    <!-- wp:query {"queryId":3,"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false},"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|70"}}}} -->
-    <div class="wp-block-query alignwide" style="margin-top:var(--wp--preset--spacing--70)">
-        <!-- wp:heading {"fontSize":"x-large"} -->
-        <h2 class="wp-block-heading has-x-large-font-size">Latest articles</h2>
-        <!-- /wp:heading -->
-
-        <!-- wp:post-template {"style":{"spacing":{"blockGap":"var:preset|spacing|60"}},"layout":{"type":"grid","minimumColumnWidth":"18rem"}} -->
-            <!-- wp:group {"className":"emdb-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
-            <div class="wp-block-group emdb-card">
-                <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2","sizeSlug":"large","className":"emdb-card-image"} /-->
-                <!-- wp:post-terms {"term":"category","separator":" · ","className":"emdb-eyebrow"} /-->
-                <!-- wp:post-title {"level":3,"isLink":true,"fontSize":"large"} /-->
-                <!-- wp:post-date /-->
-            </div>
-            <!-- /wp:group -->
-        <!-- /wp:post-template -->
-    </div>
-    <!-- /wp:query -->
+    <!-- wp:pattern {"slug":"emdb/latest-posts"} /-->
 </main>
 <!-- /wp:group -->
 

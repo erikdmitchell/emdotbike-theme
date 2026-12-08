@@ -9,6 +9,11 @@
 	img {
 		transition: transform 0.4s ease;
 	}
+
+	/* The figure clips overflow, so draw the focus ring inside the link. */
+	a:focus-visible {
+		outline-offset: -3px;
+	}
 }
 
 :is(.emdb-card, .emdb-feature):hover .emdb-card-image img {

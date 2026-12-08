@@ -1,5 +1,12 @@
 # EMdotBike Theme Changelog
 
+## [0.6.2](https://github.com/erikdmitchell/emdotbike-theme/compare/0.6.1...0.6.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** bump yahnis-elsts/plugin-update-checker from 5.7 to 6.0 ([#85](https://github.com/erikdmitchell/emdotbike-theme/issues/85)) ([5503249](https://github.com/erikdmitchell/emdotbike-theme/commit/55032499d072988c8cc9cf1648fbb41b78bc7fda))
+
 ## [0.6.1](https://github.com/erikdmitchell/emdotbike-theme/compare/0.6.0...0.6.1) (2026-12-08)
 
 

@@ -58,15 +58,6 @@ function emdotbike_theme_setup() {
     add_theme_support( 'title-tag' );
     add_theme_support( 'align-wide' );
     add_theme_support( 'editor-styles' );
-
-    /**
-     * Add our image size(s).
-     */
-    add_image_size( 'single', 9999, 480, true );
-    add_image_size( 'home-grid', 650, 300, true );
-    add_image_size( 'home-grid-featured', 9999, 550, true );
-    add_image_size( 'home-grid-tall', 650, 760, true );
-    add_image_size( 'posts-grid', 650, 375, true );
 }
 add_action( 'after_setup_theme', 'emdotbike_theme_setup' );
 
@@ -82,70 +73,8 @@ function emdotbike_theme_scripts() {
     if ( is_singular() ) :
         wp_enqueue_script( 'comment-reply' );
     endif;
-
-    wp_enqueue_style( 'dashicons' );
-    wp_enqueue_style( 'emdotbike-theme-style', get_stylesheet_uri(), array(), EMDOTBIKE_VERSION );
 }
 add_action( 'wp_enqueue_scripts', 'emdotbike_theme_scripts' );
-
-/**
- * Custom post thumbnail.
- *
- * @access public
- * @param WP_Post|int|string $post (default: '').
- * @param string             $size (default: 'full').
- * @param bool               $link (default: true).
- * @return void
- */
-function emdotbike_theme_post_thumbnail_custom( $post = '', $size = 'full', $link = true ) {
-    echo wp_kses_post( emdotbike_theme_get_post_thumbnail_custom( $post, $size, $link ) );
-}
-
-/**
- * Get custom post thumbnail.
- *
- * @access public
- * @param WP_Post|int|string $post (default: '').
- * @param string             $size (default: 'full').
- * @param bool               $link (default: true).
- * @return string
- */
-function emdotbike_theme_get_post_thumbnail_custom( $post = '', $size = 'full', $link = true ) {
-    if ( is_int( $post ) ) {
-        // get the post object of the passed ID.
-        $post = get_post( $post );
-    }
-
-    if ( ! $post instanceof WP_Post ) {
-        return '';
-    }
-
-    $html = null;
-
-    $image_id   = get_post_thumbnail_id( $post->ID );
-    $image_src  = wp_get_attachment_image_url( $image_id, $size );
-    $image_meta = wp_get_attachment_metadata( $image_id );
-    $image_base = '<img src="' . $image_src . '" class="img-responsive" />';
-    $image      = wp_image_add_srcset_and_sizes( $image_base, $image_meta, $image_id );
-
-    if ( post_password_required( $post ) || ! has_post_thumbnail( $post ) ) {
-        return '';
-    }
-
-    if ( $link ) :
-        $html     .= '<a class="post-thumbnail" href="' . get_permalink( $post->ID ) . '">';
-            $html .= $image;
-        $html     .= '</a>';
-    else :
-        $html     .= '<div class="post-thumbnail">';
-            $html .= $image;
-        $html     .= '</div>';
-    endif;
-
-    $image = apply_filters( 'emdotbike_theme_post_thumbnail_custom', $html, $size, $image );
-
-    return $image;
-}
 
 /**
  * Back to top function.
@@ -154,78 +83,24 @@ function emdotbike_theme_get_post_thumbnail_custom( $post = '', $size = 'full', 
  * @return void
  */
 function emdotbike_back_to_top() {
-    $html = null;
-
-    $html .= '<a href="#0" class="emdotbike-back-to-top"></a>';
-
-    echo wp_kses_post( $html );
+    printf(
+        '<a href="#" class="emdotbike-back-to-top" aria-label="%1$s"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5l-7 7 1.4 1.4L11 8.8V19h2V8.8l4.6 4.6L19 12z" fill="currentColor"/></svg></a>',
+        esc_attr__( 'Back to top', 'emdotbike' )
+    );
 }
 add_action( 'wp_footer', 'emdotbike_back_to_top' );
 
 /**
- * Gets the excerpt of a specific post ID or object.
+ * Excerpt "more" string.
  *
- * @access public
- * @param mixed  $post object.
- * @param int    $length (default: 10).
- * @param string $tags (default: '<a><em><strong>').
- * @param string $extra (default: ' . . .').
- * @return string
- */
-function emdotbike_get_post_excerpt_by_id( $post, $length = 10, $tags = '<a><em><strong>', $extra = ' . . .' ) {
-    if ( is_int( $post ) ) {
-        // get the post object of the passed ID.
-        $post = get_post( $post );
-    }
-
-    if ( ! $post instanceof WP_Post ) {
-        return '';
-    }
-
-    if ( has_excerpt( $post->ID ) ) {
-        $the_excerpt = $post->post_excerpt;
-        return apply_filters( 'the_content', $the_excerpt );
-    } else {
-        $the_excerpt = $post->post_content;
-    }
-
-    $the_excerpt   = strip_shortcodes( wp_strip_all_tags( $the_excerpt ) );
-    $the_excerpt   = preg_split( '/\b/', $the_excerpt, $length * 2 + 1 );
-    $excerpt_waste = array_pop( $the_excerpt );
-    $the_excerpt   = implode( $the_excerpt );
-    $the_excerpt  .= $extra;
-
-    return apply_filters( 'emdotbike_get_post_excerpt_by_id', $the_excerpt );
-}
-
-/**
- * Display post excerpt.
- *
- * @access public
- * @param mixed  $post Post ID or object.
- * @param int    $length (default: 10).
- * @param string $tags (default: '<a><em><strong>').
- * @param string $extra (default: ' . . .').
- * @return void
- */
-function emdotbike_post_excerpt( $post, $length = 10, $tags = '<a><em><strong>', $extra = ' . . .' ) {
-    echo wp_kses_post( emdotbike_get_post_excerpt_by_id( $post, $length, $tags, $extra ) );
-}
-
-/**
- * Custom read more excerpt.
+ * Post cards link the whole title, so excerpts just end with an ellipsis.
  *
  * @access public
  * @param string $more The default "more" string (unused).
  * @return string
  */
 function emdotbike_custom_excerpt_more( $more ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- excerpt_more filter signature.
-    return sprintf(
-        '... <a href="%1$s" class="more-link">%2$s</a>',
-        esc_url( get_permalink( get_the_ID() ) ),
-        /* translators: %s: post title, visible to screen readers only. */
-        sprintf( __( 'read more %s', 'emdotbike' ), '<span class="screen-reader-text">' . esc_html( get_the_title( get_the_ID() ) ) . '</span>' )
-    );
+    return '&hellip;';
 }
 add_filter( 'excerpt_more', 'emdotbike_custom_excerpt_more' );
 
@@ -254,17 +129,6 @@ add_filter( 'login_headerurl', 'emdotbike_login_headerurl' );
 require get_template_directory() . '/inc/block-patterns.php';
 
 /**
- * Register blocks.
- *
- * @access public
- * @return void
- */
-function emdb_register_blocks() {
-    register_block_type( get_template_directory() . '/blocks/magazine-grid' );
-}
-add_action( 'init', 'emdb_register_blocks' );
-
-/**
  * Enqueue theme styles on the front end and in the editor.
  *
  * Versioned by the theme version, not index.asset.php: that hash only
@@ -284,10 +148,11 @@ function emdb_enqueue_block_assets() {
 add_action( 'enqueue_block_assets', 'emdb_enqueue_block_assets' );
 
 /**
- * Archive title prefix for category and tag pages.
+ * Archive title prefix.
  *
- * Shown by the core/query-title block in templates/archive.html, e.g.
- * "Articles related to: Racing".
+ * The core/query-title block prints "<prefix> <span>Title</span>"; the theme styles
+ * the prefix as a small label above the title, so it has no colon.
+ * Category and tag pages read "Articles related to / Racing".
  *
  * @access public
  * @param string $prefix Default prefix ("Category:", "Tag:", ...).
@@ -295,10 +160,10 @@ add_action( 'enqueue_block_assets', 'emdb_enqueue_block_assets' );
  */
 function emdb_archive_title_prefix( $prefix ) {
     if ( is_category() || is_tag() ) {
-        return __( 'Articles related to:', 'emdotbike' );
+        return __( 'Articles related to', 'emdotbike' );
     }
 
-    return $prefix;
+    return rtrim( $prefix, ': ' );
 }
 add_filter( 'get_the_archive_title_prefix', 'emdb_archive_title_prefix' );
 
@@ -325,10 +190,11 @@ function emdb_search_posts_only( $query ) {
 add_action( 'pre_get_posts', 'emdb_search_posts_only' );
 
 /**
- * Hide dwb/post-header blocks left in post content.
+ * Hide dwb/post-header and dwb/read-time blocks left in post content.
  *
- * Single posts get their header from templates/single.html, so a
- * dwb/post-header saved in a post's content would render a second one.
+ * Single posts get their header (with reading time) from
+ * templates/single.html, so these blocks saved in a post's content would
+ * repeat it.
  *
  * @access public
  * @param string $block_content Rendered block markup.
@@ -338,22 +204,57 @@ function emdb_hide_content_post_header( $block_content ) {
     return is_singular( 'post' ) ? '' : $block_content;
 }
 add_filter( 'render_block_dwb/post-header', 'emdb_hide_content_post_header' );
+add_filter( 'render_block_dwb/read-time', 'emdb_hide_content_post_header' );
 
 /**
- * Enqueue block editor scripts (editor only).
+ * Minutes it takes to read a post, at 200 words per minute (at least 1).
  *
- * @access public
+ * @param int $post_id Post ID.
+ * @return int
+ */
+function emdb_reading_minutes( $post_id ) {
+    $content    = (string) get_post_field( 'post_content', $post_id );
+    $word_count = str_word_count( wp_strip_all_tags( strip_shortcodes( $content ) ) );
+
+    return max( 1, (int) ceil( $word_count / 200 ) );
+}
+
+/**
+ * Value for the emdotbike/reading-time block binding: "4 min read".
+ *
+ * Templates bind a core/paragraph's content to this source, so the post
+ * header and post cards show reading time without a plugin block.
+ *
+ * @param array<string, mixed> $source_args    Binding arguments (unused).
+ * @param WP_Block             $block_instance The bound block.
+ * @return string
+ */
+function emdb_reading_time_binding( $source_args, $block_instance ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundBeforeLastUsed -- get_value_callback signature.
+    $post_id = isset( $block_instance->context['postId'] ) ? (int) $block_instance->context['postId'] : (int) get_the_ID();
+
+    if ( ! $post_id ) {
+        return '';
+    }
+
+    $minutes = emdb_reading_minutes( $post_id );
+
+    /* translators: %s: number of minutes. */
+    return sprintf( _n( '%s min read', '%s min read', $minutes, 'emdotbike' ), number_format_i18n( $minutes ) );
+}
+
+/**
+ * Register the theme's block bindings sources.
+ *
  * @return void
  */
-function emdb_enqueue_block_editor_assets() {
-    $asset_file = include get_template_directory() . '/build/index.asset.php';
-
-    wp_enqueue_script(
-        'emdb-blocks',
-        get_template_directory_uri() . '/build/index.js',
-        $asset_file['dependencies'],
-        $asset_file['version'],
-        true
+function emdb_register_block_bindings() {
+    register_block_bindings_source(
+        'emdotbike/reading-time',
+        array(
+            'label'              => __( 'Reading time', 'emdotbike' ),
+            'get_value_callback' => 'emdb_reading_time_binding',
+            'uses_context'       => array( 'postId' ),
+        )
     );
 }
-add_action( 'enqueue_block_editor_assets', 'emdb_enqueue_block_editor_assets' );
+add_action( 'init', 'emdb_register_block_bindings' );

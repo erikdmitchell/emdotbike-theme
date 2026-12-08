@@ -1,16 +1,43 @@
-<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header-wrap"} /-->
 
-<!-- wp:group {"tagName":"main"} -->
-<main class="wp-block-group emdb-layout-wrap">
-	<!-- wp:heading {"level":1,"align":"wide"} -->
-	<h1>Keep on Riding...</h1>
-	<!-- /wp:heading -->
+<!-- wp:group {"tagName":"main","anchor":"main","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|70"},"margin":{"top":"0"}}},"layout":{"type":"constrained"}} -->
+<main id="main" class="wp-block-group" style="margin-top:0;padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--70)">
+    <!-- wp:group {"tagName":"header","className":"emdb-post-header","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"constrained","contentSize":"820px"}} -->
+    <header class="wp-block-group emdb-post-header">
+        <!-- wp:paragraph {"className":"emdb-eyebrow"} -->
+        <p class="emdb-eyebrow">404</p>
+        <!-- /wp:paragraph -->
 
-	<!-- wp:paragraph -->
-    <p>Try searching again...it will make you faster in the end!</p>
-	<!-- /wp:paragraph -->
+        <!-- wp:heading {"level":1,"fontSize":"display"} -->
+        <h1 class="wp-block-heading has-display-font-size">Off course.</h1>
+        <!-- /wp:heading -->
 
-	<!-- wp:search {"label":"Search...","buttonText":"Search","buttonUseIcon":true} /-->
+        <!-- wp:paragraph {"textColor":"muted","fontSize":"large"} -->
+        <p class="has-muted-color has-text-color has-large-font-size">That page took a wrong turn somewhere. Try a search, or pick up one of the latest articles below.</p>
+        <!-- /wp:paragraph -->
+
+        <!-- wp:search {"label":"Search","showLabel":false,"placeholder":"Search articles…","width":100,"widthUnit":"%","buttonText":"Search","buttonUseIcon":true,"className":"emdb-search-form"} /-->
+    </header>
+    <!-- /wp:group -->
+
+    <!-- wp:query {"queryId":3,"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false},"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|70"}}}} -->
+    <div class="wp-block-query alignwide" style="margin-top:var(--wp--preset--spacing--70)">
+        <!-- wp:heading {"fontSize":"x-large"} -->
+        <h2 class="wp-block-heading has-x-large-font-size">Latest articles</h2>
+        <!-- /wp:heading -->
+
+        <!-- wp:post-template {"style":{"spacing":{"blockGap":"var:preset|spacing|60"}},"layout":{"type":"grid","minimumColumnWidth":"18rem"}} -->
+            <!-- wp:group {"className":"emdb-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
+            <div class="wp-block-group emdb-card">
+                <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2","sizeSlug":"large","className":"emdb-card-image"} /-->
+                <!-- wp:post-terms {"term":"category","separator":" · ","className":"emdb-eyebrow"} /-->
+                <!-- wp:post-title {"level":3,"isLink":true,"fontSize":"large"} /-->
+                <!-- wp:post-date /-->
+            </div>
+            <!-- /wp:group -->
+        <!-- /wp:post-template -->
+    </div>
+    <!-- /wp:query -->
 </main>
 <!-- /wp:group -->
 

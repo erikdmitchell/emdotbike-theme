@@ -1,9 +1,6 @@
-@use '../colors/colors' as *;
-
 /* Text meant only for screen readers. */
 .screen-reader-text {
 	border: 0;
-	clip: rect(1px, 1px, 1px, 1px);
 	clip-path: inset(50%);
 	height: 1px;
 	margin: -1px;
@@ -14,15 +11,14 @@
 	word-wrap: normal !important; /* Many screen reader and browser combinations announce broken words as they would appear visually. */
 
 	&:focus {
-		background-color: $color__background-screen;
-		border-radius: 3px;
-		box-shadow: 0 0 2px 2px rgb(0 0 0 / 60%);
-		clip: auto !important;
+		background-color: var(--wp--preset--color--base);
+		border-radius: var(--wp--custom--radius--small);
+		box-shadow: 0 0 0 2px var(--wp--preset--color--accent);
 		clip-path: none;
-		color: $color__text-screen;
+		color: var(--wp--preset--color--contrast);
 		display: block;
 		font-size: 0.875rem;
-		font-weight: 700;
+		font-weight: 600;
 		height: auto;
 		left: 5px;
 		line-height: normal;
@@ -33,4 +29,3 @@
 		z-index: 100000; /* Above WP toolbar. */
 	}
 }
-

@@ -1,30 +1,150 @@
-.site-header {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 99;
-    padding: 30px 15px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--wp--preset--color--white);
+/* Site header: sticky, translucent, with core navigation and search. */
 
-    /* .wp-block-group outranks core's flow-layout block gap, which would push the toggle and the fixed menu panel down. */
-    &.wp-block-group > * {
-        margin-block: 0;
-    }
-     
-    .site-branding {
-        .wp-block-image {
-            margin: 1em 0;
+.site-header-wrap {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0);
+	z-index: 50;
+	border-bottom: 1px solid var(--wp--preset--color--border);
 
-            a {
-                display: block;
-            }
-        }
-    }
+	/*
+	 * The frosted background lives on a pseudo-element: backdrop-filter on
+	 * the header itself would make it the containing block for
+	 * position: fixed descendants, trapping the navigation block's
+	 * full-screen mobile overlay inside the header.
+	 */
+	&:before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: color-mix(in srgb, var(--wp--preset--color--base) 88%, transparent);
+		backdrop-filter: saturate(1.6) blur(12px);
+	}
 }
 
-main.wp-block-group {
-    padding-top: 161px;
+/* Below 600px the admin bar scrolls away with the page. */
+@media (width <= 600px) {
+	.admin-bar .site-header-wrap {
+		top: 0;
+	}
+}
+
+.site-header {
+	.site-branding {
+		min-width: 0;
+	}
+
+	.wp-block-site-title {
+		white-space: nowrap;
+
+		a:hover {
+			color: var(--wp--preset--color--accent);
+		}
+	}
+}
+
+.site-logo {
+	flex-shrink: 0;
+	margin: 0;
+
+	img {
+		display: block;
+		height: auto;
+	}
+}
+
+/* Navigation links. */
+.site-header .wp-block-navigation {
+	.wp-block-navigation-item__content {
+		text-decoration: none;
+	}
+
+	.wp-block-navigation-item__content:hover,
+	.current-menu-item > .wp-block-navigation-item__content {
+		text-decoration: underline;
+		text-decoration-color: var(--wp--preset--color--highlight);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.45em;
+	}
+}
+
+/*
+ * Mobile overlay menu. The selector has to outrank core's
+ * `.wp-block-navigation:not(.has-background) … .is-menu-open`, which forces
+ * a white background and black text (wrong in dark mode).
+ */
+.site-header .wp-block-navigation:not(.has-background) .wp-block-navigation__responsive-container.is-menu-open {
+	--navigation-layout-justification-setting: flex-start;
+	--navigation-layout-justify: flex-start;
+
+	padding: var(--wp--preset--spacing--40) clamp(1.25rem, 4vw, 2.5rem);
+	background-color: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+
+	.wp-block-navigation__responsive-container-content {
+		align-items: flex-start;
+		padding-top: var(--wp--preset--spacing--60);
+	}
+
+	.wp-block-navigation__container {
+		align-items: flex-start;
+		gap: var(--wp--preset--spacing--30);
+	}
+
+	.wp-block-navigation-item {
+		font-family: var(--wp--preset--font-family--heading);
+		font-size: var(--wp--preset--font-size--x-large);
+		font-weight: 600;
+	}
+}
+
+/* Search: icon button that expands into a field. */
+.site-search {
+	.wp-block-search__inside-wrapper {
+		align-items: center;
+	}
+
+	.wp-block-search__button {
+		margin-left: 0.25rem;
+		padding: 0.4rem;
+		border: 0;
+		background: transparent;
+		color: var(--wp--preset--color--contrast);
+
+		&:hover,
+		&:focus-visible {
+			background: transparent;
+			color: var(--wp--preset--color--accent);
+		}
+
+		svg {
+			width: 1.4rem;
+			height: 1.4rem;
+			fill: currentcolor;
+		}
+	}
+
+	.wp-block-search__input {
+		padding: 0.45em 0.75em;
+		border: 1px solid var(--wp--preset--color--border);
+		border-radius: var(--wp--custom--radius--small);
+	}
+
+	&.wp-block-search__searchfield-hidden .wp-block-search__input {
+		border-width: 0;
+		padding: 0;
+	}
+}
+
+/* Menu open/close buttons: no button background (beats core's own rule). */
+.wp-block-navigation .wp-block-navigation__responsive-container-open,
+.wp-block-navigation .wp-block-navigation__responsive-container-close {
+	padding: 0.25rem;
+	border: 0;
+	background: transparent;
+	color: var(--wp--preset--color--contrast);
+
+	&:hover {
+		color: var(--wp--preset--color--accent);
+	}
 }

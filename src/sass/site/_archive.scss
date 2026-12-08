@@ -1,0 +1,48 @@
+/* Archive, author, search and posts-page headers. */
+
+.emdb-archive-header {
+	h1 {
+		margin: 0;
+	}
+
+	.wp-block-term-description p,
+	.wp-block-post-author-biography,
+	.wp-block-site-tagline {
+		margin: 0;
+		max-width: 40rem;
+	}
+}
+
+/*
+ * core/query-title prints "<prefix> <span>Title</span>" on archives; show
+ * the prefix as a small label above the title.
+ */
+.emdb-archive-title:has(> span) {
+	color: var(--wp--preset--color--accent);
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	line-height: 1.4;
+	text-transform: uppercase;
+
+	> span {
+		display: block;
+		margin-top: 0.5rem;
+		color: var(--wp--preset--color--contrast);
+		font-family: var(--wp--preset--font-family--heading);
+		font-size: var(--wp--preset--font-size--xx-large);
+		letter-spacing: -0.02em;
+		line-height: var(--wp--custom--line-height--heading);
+		text-transform: none;
+	}
+}
+
+/* Search results title has no span. */
+.emdb-archive-title:not(:has(> span)) {
+	font-size: var(--wp--preset--font-size--xx-large);
+}
+
+.emdb-search-form {
+	max-width: 36rem;
+}

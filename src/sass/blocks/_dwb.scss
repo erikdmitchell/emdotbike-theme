@@ -1,0 +1,19 @@
+/*
+ * digiwatt-blocks (dwb/*) blocks in this theme's layout. The plugin's own
+ * styles use the theme presets; this only handles placement.
+ */
+
+/* The about block on the front page band: wide, not edge to edge. */
+.emdb-about-band .wp-block-post-content > .wp-block-dwb-about-block.alignfull {
+	max-width: var(--wp--style--global--wide-size);
+	margin-right: auto !important;
+	margin-left: auto !important;
+}
+
+
+/* Stacked on phones: a landscape crop keeps the text near the photo. */
+@media (width < 782px) {
+	.emdb-about-band .wp-block-dwb-about-block .about-image img {
+		aspect-ratio: 3 / 2;
+	}
+}

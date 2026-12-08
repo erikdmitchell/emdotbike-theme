@@ -1,0 +1,29 @@
+/*
+ * Dark mode follows the visitor's system setting.
+ *
+ * theme.json defines the light palette as --wp--preset--color--* on :root;
+ * the dark values override them here. `html:root` outranks WordPress's
+ * `:root` rule regardless of stylesheet order. Keep these in sync with the
+ * palette in theme.json.
+ */
+:root {
+	color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	html:root {
+		--wp--preset--color--base: #121315;
+		--wp--preset--color--surface: #1b1d21;
+		--wp--preset--color--contrast: #eceae4;
+		--wp--preset--color--muted: #a2a6ae;
+		--wp--preset--color--border: #2c2f35;
+		--wp--preset--color--accent: #5cc4ff;
+		--wp--preset--color--highlight: #f5c518;
+	}
+
+	/* Photos are a touch bright on a dark page. */
+	.wp-block-post-featured-image img,
+	.wp-block-post-content .wp-block-image img {
+		filter: brightness(0.92);
+	}
+}

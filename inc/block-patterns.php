@@ -45,7 +45,7 @@ function emdb_register_block_patterns() {
     $block_patterns = array(
         'header-default',
         'footer-default',
-        'front-page-tagline',
+        'front-page-posts',
         'posts-grid',
         'posts-grid-search',
     );
@@ -71,10 +71,104 @@ function emdb_register_block_patterns() {
 add_action( 'init', 'emdb_register_block_patterns', 9 );
 
 /**
+ * Navigation link blocks: Articles (the posts page) and the main categories.
+ *
+ * Shared by the header and footer navigation.
+ *
+ * @return string
+ */
+function emdb_nav_links_markup() {
+    $posts_page_id = (int) get_option( 'page_for_posts' );
+    $links         = array(
+        array(
+            'label' => __( 'Articles', 'emdotbike' ),
+            'url'   => $posts_page_id ? get_permalink( $posts_page_id ) : home_url( '/' ),
+        ),
+    );
+
+    /**
+     * Filters the category slugs linked from the header and footer navigation.
+     *
+     * @since 0.6.0
+     *
+     * @param string[] $slugs Category slugs, in menu order.
+     */
+    $category_slugs = apply_filters( 'emdb_nav_categories', array( 'training', 'racing', 'analysis' ) );
+
+    foreach ( $category_slugs as $slug ) {
+        $term = get_category_by_slug( $slug );
+
+        if ( $term ) {
+            $links[] = array(
+                'label' => $term->name,
+                'url'   => get_category_link( $term ),
+            );
+        }
+    }
+
+    $markup = '';
+
+    foreach ( $links as $link ) {
+        $markup .= '<!-- wp:navigation-link ' . wp_json_encode(
+            array(
+                'label' => $link['label'],
+                'url'   => $link['url'],
+                'kind'  => 'custom',
+            )
+        ) . ' /-->';
+    }
+
+    return $markup;
+}
+
+/**
+ * Block markup for the post meta row: date and reading time.
+ *
+ * The reading time is a paragraph bound to the emdotbike/reading-time
+ * block bindings source (see functions.php).
+ *
+ * @return string
+ */
+function emdb_post_meta_markup() {
+    return '<!-- wp:group {"className":"emdb-post-meta","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group emdb-post-meta">
+    <!-- wp:post-date /-->
+    <!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"emdotbike/reading-time"}}},"className":"emdb-reading-time"} -->
+    <p class="emdb-reading-time"></p>
+    <!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->';
+}
+
+/**
+ * Block markup for a post card, used inside a Query Loop's post template.
+ *
+ * Featured image (3:2), category, title, optional excerpt, date and
+ * reading time.
+ *
+ * @param int  $heading_level Post title heading level.
+ * @param bool $show_excerpt  Whether to show the excerpt.
+ * @return string
+ */
+function emdb_post_card_markup( $heading_level = 2, $show_excerpt = true ) {
+    $excerpt = $show_excerpt ? '<!-- wp:post-excerpt {"excerptLength":24,"fontSize":"small"} /-->' : '';
+
+    return '<!-- wp:group {"className":"emdb-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group emdb-card">
+    <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2","sizeSlug":"large","className":"emdb-card-image"} /-->
+    <!-- wp:post-terms {"term":"category","separator":" · ","className":"emdb-eyebrow"} /-->
+    <!-- wp:post-title {"level":' . (int) $heading_level . ',"isLink":true,"fontSize":"large"} /-->
+    ' . $excerpt . '
+    ' . emdb_post_meta_markup() . '
+</div>
+<!-- /wp:group -->';
+}
+
+/**
  * Block markup for the posts grid patterns.
  *
- * A two-column Query Loop that inherits the page's query (featured image,
- * title, excerpt), with pagination and a "no results" message.
+ * A three-column (responsive) Query Loop of post cards that inherits the
+ * page's query, with pagination and a "no results" message.
  *
  * @param string[] $no_results Paragraphs shown when the query is empty.
  * @return string
@@ -86,18 +180,16 @@ function emdb_posts_grid_markup( $no_results ) {
         $no_results_markup .= '<!-- wp:paragraph --><p>' . esc_html( $paragraph ) . '</p><!-- /wp:paragraph -->';
     }
 
-    return '<!-- wp:query {"queryId":10,"query":{"inherit":true},"className":"emdb-block-posts-grid"} -->
-<div class="wp-block-query emdb-block-posts-grid">
-    <!-- wp:post-template {"style":{"spacing":{"blockGap":"1.75rem"}},"layout":{"type":"grid","columnCount":2}} -->
-        <!-- wp:post-featured-image {"isLink":true} /-->
-        <!-- wp:post-title {"level":2,"isLink":true,"className":"entry-title"} /-->
-        <!-- wp:post-excerpt {"moreText":"' . esc_attr__( 'read more...', 'emdotbike' ) . '","showMoreOnNewLine":false,"excerptLength":55} /-->
+    return '<!-- wp:query {"queryId":10,"query":{"inherit":true},"align":"wide","className":"emdb-block-posts-grid"} -->
+<div class="wp-block-query alignwide emdb-block-posts-grid">
+    <!-- wp:post-template {"style":{"spacing":{"blockGap":"var:preset|spacing|60"}},"layout":{"type":"grid","minimumColumnWidth":"18rem"}} -->
+        ' . emdb_post_card_markup( 2, true ) . '
     <!-- /wp:post-template -->
 
-    <!-- wp:query-pagination {"paginationArrow":"none","layout":{"type":"flex","justifyContent":"center"}} -->
-        <!-- wp:query-pagination-previous {"label":"' . esc_attr__( '« Previous', 'emdotbike' ) . '"} /-->
+    <!-- wp:query-pagination {"paginationArrow":"arrow","layout":{"type":"flex","justifyContent":"space-between"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}}} -->
+        <!-- wp:query-pagination-previous {"label":"' . esc_attr__( 'Newer', 'emdotbike' ) . '"} /-->
         <!-- wp:query-pagination-numbers {"midSize":1} /-->
-        <!-- wp:query-pagination-next {"label":"' . esc_attr__( 'Next »', 'emdotbike' ) . '"} /-->
+        <!-- wp:query-pagination-next {"label":"' . esc_attr__( 'Older', 'emdotbike' ) . '"} /-->
     <!-- /wp:query-pagination -->
 
     <!-- wp:query-no-results -->

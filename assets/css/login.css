@@ -1,4 +1,50 @@
-#login h1 a, 
+/* Login page: theme logo and colors (hand-written; theme.json isn't loaded here). */
+@font-face {
+	font-family: Inter;
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url("../fonts/inter/inter-latin-wght-normal.woff2") format("woff2");
+}
+
+body.login {
+	background: #faf9f6;
+	color: #16181d;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+#login h1 a,
 .login h1 a {
-    background-image: url('../images/em-bike-logo.png');
+	width: 120px;
+	height: 68px;
+	background-image: url("../images/em-bike-logo-small.png");
+	background-size: contain;
+}
+
+.login form {
+	border: 1px solid #e3e0d8;
+	border-radius: 8px;
+	box-shadow: none;
+}
+
+.login .button-primary {
+	border-color: #16181d;
+	border-radius: 4px;
+	background: #16181d;
+}
+
+.login .button-primary:hover,
+.login .button-primary:focus {
+	border-color: #0a6eb4;
+	background: #0a6eb4;
+}
+
+.login #nav a,
+.login #backtoblog a {
+	color: #5e626a;
+}
+
+.login #nav a:hover,
+.login #backtoblog a:hover {
+	color: #0a6eb4;
 }

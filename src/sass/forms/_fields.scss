@@ -1,35 +1,39 @@
-@use '../colors/colors' as *;
+/* Form fields (search, comments). Buttons are styled by theme.json. */
 
-input[type="text"],
-input[type="email"],
-input[type="url"],
-input[type="password"],
-input[type="search"],
-input[type="number"],
-input[type="tel"],
-input[type="range"],
-input[type="date"],
-input[type="month"],
-input[type="week"],
-input[type="time"],
-input[type="datetime"],
-input[type="datetime-local"],
-input[type="color"],
-textarea {
-	color: $color__text-input;
-	border: 1px solid $color__border-input;
-	border-radius: 3px;
-	padding: 3px;
+input:is(
+	[type="text"],
+	[type="email"],
+	[type="url"],
+	[type="password"],
+	[type="search"],
+	[type="number"],
+	[type="tel"],
+	[type="date"]
+),
+textarea,
+select {
+	padding: 0.7em 0.9em;
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: var(--wp--custom--radius--small);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	font: inherit;
+	font-size: var(--wp--preset--font-size--small);
 
 	&:focus {
-		color: $color__text-input-focus;
+		border-color: var(--wp--preset--color--accent);
 	}
-}
 
-select {
-	border: 1px solid $color__border-input;
+	&::placeholder {
+		color: var(--wp--preset--color--muted);
+	}
 }
 
 textarea {
 	width: 100%;
+}
+
+label {
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 500;
 }

@@ -1,15 +1,22 @@
 /* base/_reset.scss */
 
-*, *:before, *:after {
-  box-sizing: border-box;
+*,
+*:before,
+*:after {
+	box-sizing: border-box;
 }
 
-body, h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd {
-  margin: 0;
+/*
+ * Only the body margin is reset: block spacing comes from WordPress's
+ * block-gap rules (zero specificity), which an element-level
+ * `p, h1 { margin: 0 }` reset would override.
+ */
+body {
+	margin: 0;
 }
 
-ul[role='list'],
-ol[role='list'] {
-  list-style: none;
-  padding: 0;
+ul[role="list"],
+ol[role="list"] {
+	list-style: none;
+	padding: 0;
 }

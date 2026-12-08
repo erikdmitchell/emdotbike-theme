@@ -1,5 +1,4 @@
-@use '../mixins/mixins-master' as *;
-
+/* Classic alignment classes (old posts). */
 .alignleft {
 	float: left;
 	margin-right: 1.5em;
@@ -14,12 +13,12 @@
 
 .aligncenter {
 	clear: both;
-
-	@include center-block;
-
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
 	margin-bottom: 1.5em;
 }
 
 .align-text-center {
-    text-align: center;
+	text-align: center;
 }
